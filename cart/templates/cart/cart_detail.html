@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 
+{% load static %}
+
 <html lang="pt-br">
 
 <head>
@@ -9,6 +11,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>DigiPão | Meu Carrinho</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/base.css' %}">
 
 </head>
 
@@ -80,15 +84,11 @@
 
         {% if total > 0 %}
 
-            <a href="{% url 'orders:checkout' %}">
-
+            <a class="button-link" href="{% url 'orders:checkout' %}">
                 Finalizar compra
-
             </a>
 
         {% endif %}
-
-        </a>
 
     </main>
 

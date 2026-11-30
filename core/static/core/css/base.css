@@ -1,0 +1,146 @@
+/* Identidade visual do DigiPão */
+
+:root {
+    --color-brown: #3B241C;
+    --color-beige: #DDD0C8;
+    --color-background: #F4F4F4;
+    --color-hover: #C5AA9B;
+    --color-text: #33251F;
+}
+
+/* Configurações gerais */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+/* Cabeçalho */
+
+header {
+    background-color: var(--color-brown);
+    color: var(--color-beige);
+    padding: 25px;
+    text-align: center;
+}
+
+/* Área principal */
+
+main {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 25px 20px;
+}
+
+/* Títulos */
+
+h1, h2, h3 {
+    color: inherit;
+}
+
+/* Links */
+
+a {
+    color: var(--color-brown);
+}
+
+a:hover {
+    color: var(--color-hover);
+}
+
+/* Cartões */
+
+article {
+    background-color: var(--color-brown);
+    color: var(--color-beige);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Botões */
+
+button {
+    background-color: var(--color-beige);
+    color: var(--color-brown);
+    border: none;
+    border-radius: 5px;
+    padding: 10px 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--color-hover);
+}
+
+/* Campos de formulário */
+
+input:not([type="radio"]):not([type="checkbox"]),
+textarea,
+select {
+    max-width: 100%;
+    padding: 9px;
+    border: 1px solid var(--color-beige);
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+}
+
+/* Formulários */
+
+form {
+    margin: 15px 0;
+}
+
+/* Rodapé */
+
+footer {
+    padding: 20px;
+    text-align: center;
+    color: var(--color-text);
+}
+
+header a,
+header a:visited {
+    color: var(--color-beige);
+    text-decoration: none;
+}
+
+header a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+a.button-link,
+a.button-link:visited {
+    display: inline-block;
+    background-color: var(--color-beige);
+    color: var(--color-brown);
+    border-radius: 5px;
+    padding: 10px 16px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a.button-link:hover,
+a.button-link:focus-visible {
+    background-color: var(--color-hover);
+    color: var(--color-brown);
+    text-decoration: none;
+}
+
+article a:not(.button-link),
+article a:not(.button-link):visited {
+    color: var(--color-beige);
+}
+
+article a:not(.button-link):hover {
+    color: #FFFFFF;
+}

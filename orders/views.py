@@ -4,8 +4,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.db import transaction
-from django.shortcuts import render, redirect
-
+from django.shortcuts import render, redirect, get_object_or_404
 from cart.cart import Cart
 from catalog.models import Product
 from .forms import CheckoutForm
@@ -16,10 +15,10 @@ from .models import Order, OrderItem
 def checkout(request):
 
     cart = Cart(request)
+
     cart_items = list(cart)
 
     if not cart_items:
-        messages.warning(request, 'Seu carrinho está vazio.')
         return redirect('cart:cart_detail')
 
     cent = Decimal('0.01')
@@ -63,6 +62,7 @@ def checkout(request):
                         )
 
                     prepared_items = []
+
                     subtotal = Decimal('0.00')
 
                     for item in cart_items:
@@ -156,7 +156,7 @@ def checkout(request):
                 f'Pedido #{order.id} realizado com sucesso!'
             )
 
-            return redirect('catalog:product_list')
+            return redirect('orders:confirmation', order_id=order.id)
 
     else:
         form = CheckoutForm()
@@ -169,3 +169,39 @@ def checkout(request):
     }
 
     return render(request, 'orders/checkout.html', context)
+
+@login_required
+def order_confirmation(request, order_id):
+
+    order = get_object_or_404(
+        Order.objects.prefetch_related('items'),
+        pk=order_id,
+        customer=request.user
+    )
+
+    context = {
+        'order': order
+    }
+
+    return render(
+        request,
+        'orders/order_confirmation.html',
+        context
+    )
+
+@login_required
+def order_history(request):
+
+    orders = Order.objects.filter(
+        customer=request.user
+    ).prefetch_related('items').order_by('-created_at')
+
+    context = {
+        'orders': orders
+    }
+
+    return render(
+        request,
+        'orders/order_history.html',
+        context
+    )

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+
+{% load static %}
+
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DigiPão | Pedido confirmado</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/base.css' %}">
+
+</head>
+
+<body>
+
+    <header>
+        <h1>Pedido realizado com sucesso!</h1>
+        <p>Obrigado pela preferência!</p>
+    </header>
+
+    <main>
+
+        <h2>Pedido nº {{ order.id }}</h2>
+
+        <p>Cliente: {{ order.customer }}</p>
+
+        <p>
+            Data: {{ order.created_at|date:"d/m/Y H:i" }}
+        </p>
+
+        <p>Status: {{ order.get_status_display }}</p>
+
+        <h2>Produtos comprados</h2>
+
+        {% for item in order.items.all %}
+
+            <article>
+
+                <h3>{{ item.product_name }}</h3>
+
+                <p>
+                    Quantidade: {{ item.quantity }}
+                    {{ item.get_sale_unit_display }}
+                </p>
+
+                <p>
+                    Preço unitário: R$ {{ item.unit_price|floatformat:2 }}
+                </p>
+
+                <p>
+                    Subtotal: R$ {{ item.subtotal|floatformat:2 }}
+                </p>
+
+            </article>
+
+        {% endfor %}
+
+        <h2>Resumo da compra</h2>
+
+        <p>
+            Recebimento:
+            {{ order.get_fulfillment_method_display }}
+        </p>
+
+        {% if order.fulfillment_method == 'DELIVERY' %}
+            <p>Endereço: {{ order.delivery_address }}</p>
+        {% endif %}
+
+        <p>Pagamento: {{ order.get_payment_method_display }}</p>
+
+        <p>Subtotal: R$ {{ order.subtotal|floatformat:2 }}</p>
+
+        <p>Entrega: R$ {{ order.delivery_fee|floatformat:2 }}</p>
+
+        <h2>Total: R$ {{ order.total|floatformat:2 }}</h2>
+
+        <a class="button-link" href="{% url 'catalog:product_list' %}">
+             Voltar ao catálogo
+        </a>
+
+    </main>
+
+</body>
+</html>

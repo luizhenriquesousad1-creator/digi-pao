@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+{% load static %}
+
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DigiPão | Meus pedidos</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/base.css' %}">
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>Meus pedidos</h1>
+
+        <a class="button-link" href="{% url 'catalog:product_list' %}">
+            Voltar ao catálogo
+        </a>
+
+    </header>
+
+    <main>
+
+        {% for order in orders %}
+
+            <article>
+
+                <h2>Pedido nº {{ order.id }}</h2>
+
+                <p>
+
+                    Data: {{ order.created_at|date:"d/m/Y H:i" }}
+
+                </p>
+
+                <p>
+
+                    Status: {{ order.get_status_display }}
+
+                </p>
+
+                <p>
+
+                    Recebimento:
+                    {{ order.get_fulfillment_method_display }}
+
+                </p>
+
+                <h3>Produtos</h3>
+
+                {% for item in order.items.all %}
+
+                    <p>
+
+                        {{ item.product_name }} —
+                        {{ item.quantity }}
+                        {{ item.get_sale_unit_display }}
+
+                    </p>
+
+                {% endfor %}
+
+                <h3>Total: R$ {{ order.total|floatformat:2 }}</h3>
+
+                <a href="{% url 'orders:confirmation' order.id %}">
+
+                    Ver detalhes do pedido
+
+                </a>
+
+            </article>
+
+        {% empty %}
+
+            <p>Você ainda não realizou nenhum pedido.</p>
+
+        {% endfor %}
+
+    </main>
+
+</body>
+</html>

@@ -10,4 +10,18 @@ urlpatterns = [
         views.checkout,
         name='checkout'
     ),
+
+    path(
+        'confirmation/<int:order_id>/',
+        views.order_confirmation,
+        name='confirmation'
+    ),
+
+    path(
+        'history/',
+        views.order_history,
+        name='history',
+),
+
+
 ]
